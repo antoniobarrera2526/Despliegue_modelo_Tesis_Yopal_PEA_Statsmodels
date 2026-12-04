@@ -78,7 +78,8 @@ def apply_minimal_styles():
     st.html(
         """
         <style>
-        .block-container {
+        .block-container,
+        [data-testid="stMainBlockContainer"] {
             max-width: 1080px;
             padding-top: 2rem;
             padding-bottom: 3rem;
@@ -97,19 +98,37 @@ def apply_minimal_styles():
             overflow: visible;
             text-overflow: clip;
         }
-        [data-testid="stHorizontalBlock"] {
-            align-items: stretch;
+        /* Igualar altura entre columnas con tarjetas en Streamlit 1.37+ y versiones web recientes */
+        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) {
+            align-items: stretch !important;
         }
-        [data-testid="column"] > div,
-        [data-testid="stColumn"] > div {
-            height: 100%;
+        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="column"],
+        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="stColumn"] {
+            display: flex;
+            flex-direction: column;
         }
-        [data-testid="column"] > div > [data-testid="stVerticalBlock"],
-        [data-testid="stColumn"] > div > [data-testid="stVerticalBlock"] {
+        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="column"] > div,
+        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="stColumn"] > div,
+        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="column"] > div > [data-testid="stVerticalBlock"],
+        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="stColumn"] > div > [data-testid="stVerticalBlock"] {
+            flex: 1;
             height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="column"] > div > [data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"],
+        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="stColumn"] > div > [data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"],
+        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) [data-testid="stLayoutWrapper"]:has(> [data-testid="stVerticalBlockBorderWrapper"]) {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
         [data-testid="stVerticalBlockBorderWrapper"] {
             padding: 0.35rem 0.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         [data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"] {
             gap: 0.85rem;
@@ -124,7 +143,7 @@ def apply_minimal_styles():
             margin-bottom: 0.65rem;
         }
         [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] p {
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.35rem;
         }
         [data-testid="stProgress"] {
             padding-top: 0.2rem;
@@ -141,7 +160,7 @@ def render_simulator_tab(model):
     with col_form:
         with st.container(border=True):
             st.subheader("Perfil del trabajador")
-            st.caption("Completa los datos para calcular el ingreso mensual promedio estimado.")
+            st.caption("Completa tu perfil para estimar el ingreso mensual.")
 
             nivel_educativo = st.selectbox(
                 "Nivel de escolaridad culminado",
@@ -235,7 +254,6 @@ def render_simulator_tab(model):
         with st.container(border=True):
             st.markdown("**Comparativa por nivel educativo**")
             st.caption("Manteniendo constantes las demás características ingresadas.")
-            st.html("<div style='height: 2px;'></div>")
 
             for edu, inc in edu_results:
                 ratio = min(1.0, max(0.0, inc / max_income))

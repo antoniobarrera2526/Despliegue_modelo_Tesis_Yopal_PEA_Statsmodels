@@ -98,56 +98,9 @@ def apply_minimal_styles():
             overflow: visible;
             text-overflow: clip;
         }
-        /* Igualar altura entre columnas con tarjetas en Streamlit 1.37+ y versiones web recientes */
-        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) {
-            align-items: stretch !important;
-        }
-        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="column"],
-        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="stColumn"] {
-            display: flex;
-            flex-direction: column;
-        }
-        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="column"] > div,
-        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="stColumn"] > div,
-        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="column"] > div > [data-testid="stVerticalBlock"],
-        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="stColumn"] > div > [data-testid="stVerticalBlock"] {
-            flex: 1;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="column"] > div > [data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"],
-        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) > [data-testid="stColumn"] > div > [data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"],
-        [data-testid="stHorizontalBlock"]:has([data-testid="stVerticalBlockBorderWrapper"]) [data-testid="stLayoutWrapper"]:has(> [data-testid="stVerticalBlockBorderWrapper"]) {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        [data-testid="stVerticalBlockBorderWrapper"] {
-            padding: 0.35rem 0.25rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        [data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"] {
-            gap: 0.85rem;
-        }
-        [data-testid="stVerticalBlockBorderWrapper"] h3 {
-            padding-top: 0;
-            padding-bottom: 0.2rem;
-            margin-bottom: 0;
-        }
-        [data-testid="stVerticalBlockBorderWrapper"] hr {
-            margin-top: 0.65rem;
-            margin-bottom: 0.65rem;
-        }
-        [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] p {
-            margin-bottom: 0.35rem;
-        }
-        [data-testid="stProgress"] {
-            padding-top: 0.2rem;
-            padding-bottom: 0.25rem;
+        hr {
+            margin-top: 0.5rem !important;
+            margin-bottom: 0.5rem !important;
         }
         </style>
         """
@@ -158,7 +111,7 @@ def render_simulator_tab(model):
     col_form, col_result = st.columns([1, 1.15], gap="large")
 
     with col_form:
-        with st.container(border=True):
+        with st.container(border=True, height=520):
             st.subheader("Perfil del trabajador")
             st.caption("Completa tu perfil para estimar el ingreso mensual.")
 
@@ -227,7 +180,7 @@ def render_simulator_tab(model):
     prof_income = edu_results[0][1]
 
     with col_result:
-        with st.container(border=True):
+        with st.container(border=True, height=252):
             st.subheader("Resultado de la estimación")
 
             delta_text = None
@@ -251,7 +204,7 @@ def render_simulator_tab(model):
             m1.metric("Proyección anual (12 meses)", f"{format_cop(result['income'] * 12)} COP")
             m2.metric("Logaritmo estimado ln(Ŷ)", f"{result['log_income']:.4f}")
 
-        with st.container(border=True):
+        with st.container(border=True, height=252):
             st.markdown("**Comparativa por nivel educativo**")
             st.caption("Manteniendo constantes las demás características ingresadas.")
 

@@ -87,8 +87,8 @@ def apply_minimal_styles():
         [data-testid="stMetricValue"] {
             color: #1E3A8A;
             font-weight: 700;
-            font-size: 1.65rem;
-            line-height: 1.18;
+            font-size: 1.55rem;
+            line-height: 1.15;
             white-space: normal;
             overflow: visible;
             text-overflow: clip;
@@ -98,9 +98,69 @@ def apply_minimal_styles():
             overflow: visible;
             text-overflow: clip;
         }
+        [data-testid="stMetricLabel"] {
+            min-height: auto !important;
+        }
+        [data-testid="stMetricLabel"] p,
+        [data-testid="stCaptionContainer"] p {
+            margin: 0 !important;
+            line-height: 1.35 !important;
+        }
+        /* Perfil del trabajador (izquierda): bien espaciado ocupando todo el recuadro */
+        [data-testid="column"] [data-testid="stVerticalBlock"] [data-testid="stVerticalBlock"]:has([data-testid="stSelectbox"]),
+        [data-testid="stColumn"] [data-testid="stVerticalBlock"] [data-testid="stVerticalBlock"]:has([data-testid="stSelectbox"]) {
+            gap: 1.2rem !important;
+            min-height: 100%;
+            justify-content: space-between;
+        }
+        [data-testid="column"] [data-testid="stVerticalBlock"]:has([data-testid="stSelectbox"]) h3,
+        [data-testid="stColumn"] [data-testid="stVerticalBlock"]:has([data-testid="stSelectbox"]) h3 {
+            padding-bottom: 0.2rem !important;
+        }
+        [data-testid="column"] [data-testid="stVerticalBlock"]:has([data-testid="stSelectbox"]) [data-testid="stCaptionContainer"],
+        [data-testid="stColumn"] [data-testid="stVerticalBlock"]:has([data-testid="stSelectbox"]) [data-testid="stCaptionContainer"] {
+            margin-bottom: 0.35rem !important;
+        }
+        /* Resultado de la estimación (derecha arriba): distribuido y con aire */
+        [data-testid="column"] [data-testid="stVerticalBlock"] [data-testid="stVerticalBlock"]:has(hr),
+        [data-testid="stColumn"] [data-testid="stVerticalBlock"] [data-testid="stVerticalBlock"]:has(hr) {
+            gap: 0.7rem !important;
+            min-height: 100%;
+            justify-content: space-between;
+        }
+        [data-testid="column"] [data-testid="stVerticalBlock"]:has(hr) h3,
+        [data-testid="stColumn"] [data-testid="stVerticalBlock"]:has(hr) h3 {
+            padding-bottom: 0.35rem !important;
+        }
+        [data-testid="column"] [data-testid="stVerticalBlock"]:has(hr) [data-testid="stCaptionContainer"],
+        [data-testid="stColumn"] [data-testid="stVerticalBlock"]:has(hr) [data-testid="stCaptionContainer"] {
+            margin-top: 0.15rem !important;
+            margin-bottom: 0.25rem !important;
+        }
+        /* Comparativa por nivel educativo (derecha abajo): aireado y distribuido */
+        [data-testid="column"] [data-testid="stVerticalBlock"] [data-testid="stVerticalBlock"]:has([data-testid="stProgress"]),
+        [data-testid="stColumn"] [data-testid="stVerticalBlock"] [data-testid="stVerticalBlock"]:has([data-testid="stProgress"]) {
+            gap: 1.05rem !important;
+            min-height: 100%;
+            justify-content: space-between;
+        }
+        [data-testid="column"] [data-testid="stVerticalBlock"]:has([data-testid="stProgress"]) [data-testid="stCaptionContainer"],
+        [data-testid="stColumn"] [data-testid="stVerticalBlock"]:has([data-testid="stProgress"]) [data-testid="stCaptionContainer"] {
+            margin-bottom: 0.35rem !important;
+        }
+        [data-testid="stProgress"] {
+            padding-top: 0.15rem;
+            padding-bottom: 0.1rem;
+        }
+        [data-testid="column"] h3,
+        [data-testid="stColumn"] h3 {
+            font-size: 1.45rem !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
         hr {
-            margin-top: 0.5rem !important;
-            margin-bottom: 0.5rem !important;
+            margin-top: 0.45rem !important;
+            margin-bottom: 0.45rem !important;
         }
         </style>
         """
@@ -124,7 +184,7 @@ def render_simulator_tab(model):
             estudio_fuera = st.radio(
                 "¿Estudió fuera del departamento de Casanare?",
                 options=["Sí", "No"],
-                index=1,
+                index=0,
                 horizontal=True,
             )
 
